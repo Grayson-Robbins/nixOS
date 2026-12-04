@@ -5,7 +5,8 @@
 
   imports = [
     #../../modules/home-manager/desktop/styling/gtk.nix
-    ../../modules/home-manager/desktop/styling/cursor.nix
+    #../../modules/home-manager/desktop/styling/cursor.nix
+    ../../modules/home-manager/desktop/styling/waybar
     ../../homeModules/packages.nix
     ../../homeModules/yazi.nix
     #../../modules/home-manager/desktop/styling/stylix.nix
