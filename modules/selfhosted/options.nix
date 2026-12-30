@@ -40,5 +40,6 @@
     sure.enable = lib.mkEnableOption "Sure";
     grocy.enable = lib.mkEnableOption "Grocy";
     ollama.enable = lib.mkEnableOption "Ollama";
+    jellyfin.enable = lib.mkEnableOption "Jellyfin";
   };
 }
