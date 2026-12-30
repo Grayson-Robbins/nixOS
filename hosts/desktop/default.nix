@@ -17,6 +17,8 @@
       ../../modules/nixos/nh.nix
       ../../modules/gaming/gaming.nix
       ../../modules/services/searxng.nix
+
+      ../../modules/nixos/stylix.nix
     ];
 
 
@@ -145,6 +147,11 @@
     # Option to enable dedicated server
     vintagestory-server.enable = false; 
   };
+
+  my-stylix = {
+    enable = true;
+    theme = "gruvbox-dark-medium";
+  };
   
 
 
@@ -172,10 +179,10 @@
     clinfo # To verify that OpenCL is correctly setup
     ethtool
 
-    (waybar.overrideAttrs (oldAttrs: { # Use waybar for hyprland
-      mesonFlags = oldAttrs.mesonFlags ++ [ "-Dexperimental=true" ]; # Overwrite some attributes to make this work with Hyprland, might be unnecessary.
-     })
-    )
+    #(waybar.overrideAttrs (oldAttrs: { # Use waybar for hyprland
+    #  mesonFlags = oldAttrs.mesonFlags ++ [ "-Dexperimental=true" ]; # Overwrite some attributes to make this work with Hyprland, might be unnecessary.
+    # })
+    #)
 
     mako # pure wayland notification daemon
     libnotify # mako relies on this
@@ -203,6 +210,8 @@
     jq
     ripgrep
     fastfetch
+
+    ladybird
   ];
 
   environment.variables.EDITOR = "nvim"; # Set neovim as the default editor for the system

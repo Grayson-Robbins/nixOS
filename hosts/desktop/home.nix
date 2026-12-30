@@ -16,14 +16,16 @@
     ../../homeModules/applications/odysseus
     ../../homeModules/terminal.nix
 
-    ../../modules/home-manager/desktop/window-managers/niri.nix
+    #../../modules/home-manager/desktop/window-managers/niri.nix
     ../../modules/home-manager/applications/aichat
+
+    ../../modules/home-manager/desktop
+    ../../modules/home-manager/tools/wayvnc.nix
   ];
 
   programs.kitty.enable = true;
   home.packages = with pkgs; [
     xwayland
-    wayvnc # Wayland-compatible remote desktop access
     prismlauncher # Open-source minecraft launcher
     mullvad-browser
     tailscale

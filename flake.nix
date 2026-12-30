@@ -39,6 +39,9 @@
     ollama = {
       url = "path:./modules/selfhosted/ollama";
     };
+    jellyfin = {
+      url = "path:./modules/selfhosted/jellyfin";
+    };
   };
 
   outputs = { 
@@ -52,11 +55,19 @@
     sure,
     grocy,
     ollama,
+    jellyfin,
     ... 
   }@inputs:
   let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
+    home_file = import ./hosts/desktop/home.nix; 
+    home_config = {
+          home-manager.useGlobalPkgs = true; # Use NixOS packages
+          home-manager.useUserPackages = true; # Allow user-specific packages
+          home-manager.users.graysonr = home_file;
+    };
+
   in
   {
     packages."x86_64-linux".default = configuredNvim.packages."x86_64-linux".default;
@@ -68,11 +79,9 @@
 
         niri-flake.nixosModules.niri
 
-        home-manager.nixosModules.home-manager {
-          home-manager.useGlobalPkgs = true; # Use NixOS packages
-          home-manager.useUserPackages = true; # Allow user-specific packages
-          home-manager.users.graysonr = import ./hosts/desktop/home.nix;
-        }
+        stylix.nixosModules.stylix
+
+        home-manager.nixosModules.home-manager home_config
       ];
     };
 
