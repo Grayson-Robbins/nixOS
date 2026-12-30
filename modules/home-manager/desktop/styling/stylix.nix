@@ -60,7 +60,7 @@ in
 
     targets = {
       qutebrowser.enable = false;
-      #niri.enable = true;
+      niri.enable = true;
     };
   };
 }
