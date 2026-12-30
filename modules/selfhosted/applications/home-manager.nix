@@ -21,6 +21,9 @@ in
       ]
       ++ lib.optionals cfg.ollama.enable [
         inputs.ollama.homeManagerModules.default
+      ]
+      ++ lib.optionals cfg.jellyfin.enable [
+        inputs.jellyfin.homeManagerModules.default
       ];
 
       services.selfhost.docker.networks.ai.enable =
@@ -32,6 +35,7 @@ in
       services.immich.enable = cfg.immich.enable;
       services.sure.enable = cfg.sure.enable;
       services.grocy.enable = cfg.grocy.enable;
+      services.jellyfin.enable = cfg.jellyfin.enable;
     };
   };
 }

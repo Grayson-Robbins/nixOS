@@ -63,7 +63,7 @@ At the host layer, `services.selfhost` is used to enable the shared self-hosted 
 
 ## Deployment model: rootless Docker
 
-The current deployment approach is rootless Docker. The project intentionally postponed migration to native NixOS containers; do not recommend or describe native NixOS containers as the current implementation.
+The current deployment approach is rootless Docker. 
 
 The rootless deployment layer is kept separate from service-specific definitions so that deployment mechanics can be reused or changed without embedding all host policy in every application.
 

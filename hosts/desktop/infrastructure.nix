@@ -24,15 +24,17 @@
   services.openssh.enable = true;
 
   # Enable portal framework
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];
-  };
+  #xdg.portal = {
+  #  enable = true;
+  #  extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];
+  #};
 
-  environment.variables.XDG_CURRENT_DESKTOP = "hyprland";
+  environment.variables.XDG_CURRENT_DESKTOP = "niri";
+  environment.variables.WAYLAND_DISPLAY = "wayland-1";
 
   # Enable WayVNC for remote connections
-  environment.systemPackages = [ pkgs.wayvnc ];
+  #environment.systemPackages = [ pkgs.wayvnc ];
+
 
   # Open ports in the firewall.
 
