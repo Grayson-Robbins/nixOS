@@ -86,11 +86,11 @@
           "${pkgs.mako}/bin/mako"
         ];
       }
-      {
-        argv = [
-          "${pkgs.waybar}/bin/waybar"
-        ];
-      }
+      #{
+      #  argv = [
+      #    "${pkgs.waybar}/bin/waybar"
+      #  ];
+      #}
     ];
 
     # Make Steam games fullscreen and focused when opened
