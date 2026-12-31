@@ -131,7 +131,7 @@
 
   wifi = {
     enable = true;
-    secretsDirPath = "/home/archnommer/nixOS/secrets";
+    secretsDirPath = "/etc/nixos/secrets";
     ssid = "Sitcom House";
   };
 
