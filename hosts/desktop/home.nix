@@ -9,7 +9,6 @@
     ../../modules/home-manager/desktop/styling/waybar
     ../../homeModules/packages.nix
     ../../homeModules/yazi.nix
-    #../../modules/home-manager/desktop/styling/stylix.nix
     ../../homeModules/qutebrowser.nix
     ../../homeModules/applications/discord.nix
     ../../homeModules/applications/mpv.nix
