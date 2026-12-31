@@ -79,7 +79,7 @@
 
         niri-flake.nixosModules.niri
 
-        stylix.nixosModules.stylix
+          #stylix.nixosModules.stylix
 
         home-manager.nixosModules.home-manager home_config
       ];

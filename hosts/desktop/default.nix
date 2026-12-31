@@ -18,7 +18,7 @@
       ../../modules/gaming/gaming.nix
       ../../modules/services/searxng.nix
 
-      ../../modules/nixos/stylix.nix
+      #../../modules/nixos/stylix.nix
     ];
 
 
@@ -148,10 +148,10 @@
     vintagestory-server.enable = false; 
   };
 
-  my-stylix = {
-    enable = true;
-    theme = "gruvbox-dark-medium";
-  };
+  #my-stylix = {
+  #  enable = true;
+  #  theme = "gruvbox-dark-medium";
+  #};
   
 
 
