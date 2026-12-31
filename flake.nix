@@ -62,12 +62,7 @@
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
     home_file = import ./hosts/desktop/home.nix; 
-    home_config = {
-          home-manager.useGlobalPkgs = true; # Use NixOS packages
-          home-manager.useUserPackages = true; # Allow user-specific packages
-          home-manager.users.graysonr = home_file;
-    };
-
+    arch_home_file = import ./hosts/arch/home.nix;
   in
   {
     packages."x86_64-linux".default = configuredNvim.packages."x86_64-linux".default;
@@ -81,22 +76,36 @@
 
           #stylix.nixosModules.stylix
 
-        home-manager.nixosModules.home-manager home_config
+        home-manager.nixosModules.home-manager {
+          home-manager = {
+            useGlobalPkgs = true; # Use NixOS packages
+            useUserPackages = true; # Allow user-specific packages
+            users.graysonr = home_file; # Get other home configuration values from home.nix file
+          };
+        }
       ];
     };
 
-    nixosConfigurations.nixos = self.nixosConfigurations.desktop;
+      nixosConfigurations.archnommer = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/arch/default.nix
 
-      #homeConfigurations = {
-      #  graysonr = home-manager.lib.homeManagerConfiguration {
-      #    inherit pkgs;
-	    #    modules = [
-      #      ./hosts/desktop/home.nix
-	    #    ];
-      #    extraSpecialArgs = { 
-      #        inherit inputs; # This line passes inputs over to home-manager / home.nix
-      #    }; 
-      #  };
-      #};
+          niri-flake.nixosModules.niri
+
+          #stylix.nixosModules.stylix
+
+          home-manager.nixosModules.home-manager {
+            home-manager = {
+              useGlobalPkgs = true; # Use NixOS packages
+              useUserPackages = true; # Allow user-specific packages
+              users.archnommer = arch_home_file; # Get other home configuration values from home.nix file
+            };
+          }
+        ];
+      };
+
+    # Set default config so the rebuild command doesn't require specifying ".#desktop# each time
+    nixosConfigurations.nixos = self.nixosConfigurations.desktop;
   };
 }
