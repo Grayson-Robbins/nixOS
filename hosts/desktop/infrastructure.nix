@@ -23,12 +23,6 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
-  # Enable portal framework
-  #xdg.portal = {
-  #  enable = true;
-  #  extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];
-  #};
-
   environment.variables.XDG_CURRENT_DESKTOP = "niri";
   environment.variables.WAYLAND_DISPLAY = "wayland-1";
 
