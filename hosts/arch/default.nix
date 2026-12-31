@@ -17,6 +17,7 @@
 
       # Shared system modules
       ../../modules/nixos/nh.nix
+      ../../modules/nixos/wifi.nix
 
       # Provides custom options for configuring gaming
       ../../modules/gaming/gaming.nix
@@ -126,6 +127,13 @@
      ];
     };
    };
+
+
+  wifi = {
+    enable = true;
+    secretsDirPath = "/home/archnommer/nixOS/secrets";
+    ssid = "Sitcom House";
+  };
 
 
   # Custom centralized config options for configuring gaming

@@ -32,10 +32,6 @@
   environment.variables.XDG_CURRENT_DESKTOP = "niri";
   environment.variables.WAYLAND_DISPLAY = "wayland-1";
 
-  # Enable WayVNC for remote connections
-  #environment.systemPackages = [ pkgs.wayvnc ];
-
-
   # Open ports in the firewall.
 
   networking.firewall.allowedTCPPorts = [ 
